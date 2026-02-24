@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Random Video Chat</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+:root{
+  --primary:#ff2d55;
+  --bg:#0b0b0f;
+  --card:#16161d;
+  --border:#26262f;
+}
+
+*{margin:0;padding:0;box-sizing:border-box;font-family:Segoe UI,sans-serif}
+
+body{background:var(--bg);color:#fff;height:100vh}
+
+/* LOGIN */
+#login{
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
+.login-card{
+  width:360px;
+  background:linear-gradient(180deg,#1c1c25,#14141b);
+  padding:25px;
+  border-radius:18px;
+}
+.input{
+  width:100%;
+  padding:12px;
+  margin-bottom:12px;
+  border-radius:10px;
+  border:1px solid var(--border);
+  background:#101016;
+  color:#fff;
+}
+.btn{
+  width:100%;
+  padding:12px;
+  background:var(--primary);
+  border:none;
+  border-radius:12px;
+  font-weight:600;
+  cursor:pointer;
+}
+
+.google-btn{
+  background:#fff;
+  color:#000;
+  margin-top:8px;
+}
+.fb-btn{
+  background:#1877f2;
+  margin-top:8px;
+}
+
+/* APP */
+#app{display:none;height:100vh}
+.topbar{
+  padding:10px 14px;
+  display:flex;
+  justify-content:space-between;
+}
+.main{
+  display:flex;
+  height:calc(100vh - 50px);
+  gap:10px;
+  padding:10px;
+}
+.video-box{
+  flex:1;
+  background:#000;
+  border-radius:16px;
+  overflow:hidden;
+  position:relative;
+}
+video{width:100%;height:100%;object-fit:cover}
+
+.label{
+  position:absolute;
+  bottom:10px;
+  left:10px;
+  background:rgba(0,0,0,.6);
+  padding:4px 10px;
+  border-radius:8px;
+}
+
+/* LOADER */
+.loader{
+  position:absolute;
+  inset:0;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  background:#000;
+  z-index:2;
+}
+.spinner{
+  width:60px;
+  height:60px;
+  border:6px solid #333;
+  border-top:6px solid var(--primary);
+  border-radius:50%;
+  animation:spin 1s linear infinite;
+}
+.loader p{
+  margin-top:12px;
+  color:#aaa;
+  font-size:14px;
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* CHAT */
+.chat{
+  width:320px;
+  background:var(--card);
+  border-radius:16px;
+  display:flex;
+  flex-direction:column;
+}
+.chat-body{flex:1;padding:10px;overflow-y:auto}
+.chat-input{
+  display:flex;
+  gap:6px;
+  padding:10px;
+}
+.chat-input input{
+  flex:1;
+  padding:10px;
+  background:#101016;
+  border:1px solid var(--border);
+  color:#fff;
+  border-radius:10px;
+}
+.chat-input button{
+  background:var(--primary);
+  border:none;
+  padding:10px 14px;
+  border-radius:10px;
+}
+
+@media(max-width:900px){
+  .main{flex-direction:column}
+  .chat{width:100%;height:260px}
+}
+</style>
+</head>
+
+<body>
+
+<!-- LOGIN -->
+<div id="login">
+  <div class="login-card">
+    <h2 style="text-align:center">Welcome 👋</h2><br>
+
+    <input id="name" class="input" placeholder="Your name">
+    <select id="gender" class="input">
+      <option value="male">Male</option>
+      <option value="female">Female</option>
+    </select>
+
+    <button class="btn" onclick="guestLogin()">Start as Guest</button>
+
+    <div style="margin:15px 0;text-align:center;color:#888;font-size:13px">
+      ── or continue with ──
+    </div>
+
+    <button class="btn google-btn" onclick="googleLogin()">Continue with Google</button>
+    <button class="btn fb-btn" onclick="facebookLogin()">Continue with Facebook</button>
+  </div>
+</div>
+
+<!-- APP -->
+<div id="app">
+  <div class="topbar">
+    <strong style="color:#ff2d55">VideoChat</strong>
+    <button class="btn" style="width:auto" onclick="nextUser()">Next</button>
+  </div>
+
+  <div class="main">
+
+    <!-- STRANGER -->
+    <div class="video-box">
+      <div id="loader" class="loader">
+        <div class="spinner"></div>
+        <p>Finding someone for you… 💫</p>
+      </div>
+      <video id="remote" autoplay playsinline></video>
+      <div class="label">Stranger</div>
+    </div>
+
+    <!-- YOU -->
+    <div class="video-box">
+      <video id="local" autoplay muted playsinline></video>
+      <div class="label">You</div>
+    </div>
+
+    <!-- CHAT -->
+    <div class="chat">
+      <div class="chat-body" id="chatBox"></div>
+      <div class="chat-input">
+        <input id="msg" placeholder="Type message">
+        <button onclick="sendMsg()">Send</button>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script src="/static/app.js"></script>
+</body>
+</html>
